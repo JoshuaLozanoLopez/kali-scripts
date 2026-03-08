@@ -1,0 +1,11 @@
+#!/bin/bash
+
+DEVICES=("1-9:1.0" "1-9:1.1")
+
+for dev in "${DEVICES[@]}"; do
+    echo -n "$dev" | sudo tee /sys/bus/usb/drivers/usbhid/unbind
+    sleep 0.5
+    echo -n "$dev" | sudo tee /sys/bus/usb/drivers/usbhid/bind
+done
+
+echo "USB HID reloaded."

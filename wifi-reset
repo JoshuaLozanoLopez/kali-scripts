@@ -1,0 +1,30 @@
+#!/bin/bash
+
+# Detect all wireless interfaces (wlan0, wlan1, wlan2…)
+WIFIS=$(ls /sys/class/net | grep -E '^wl|^wlan')
+
+echo "Detected WiFi adapters:"
+echo "$WIFIS"
+echo ""
+
+for wifi in $WIFIS; do
+    echo "[*] Resetting $wifi ..."
+    
+    # Bring interface DOWN
+    sudo ip link set $wifi down
+    
+    # Set mode to managed
+    sudo iwconfig $wifi mode managed
+    
+    # Bring interface UP
+    sudo ip link set $wifi up
+
+    echo "   $wifi reset complete."
+    echo ""
+done
+
+echo "[*] Restarting NetworkManager..."
+sudo systemctl restart NetworkManager
+
+echo ""
+echo "[*] WiFi reset done."
